@@ -75,6 +75,52 @@ books_abbrev["2J"]="2J,2 John,2 Jn,2 Jo,2Io,2 J"
 books_abbrev["3J"]="3J,3 John,3 Jn,3 Jo,3Io,3 J"
 books_abbrev["Jd"]="Jd,Jude,Ju,Jds,Jud,Iud"
 books_abbrev["Ap"]="Ap,Rev,Re,Rv,Apoc,Apc"
-books_abbrev["PsSyr"]="PsSyr"
-books_abbrev["Mns"]="Mns"
-books_abbrev["3Ezd"]="3Ezd"
+
+# Geberate kotlin maps of sets
+delimiter=","
+# Save the current IFS
+OIFS=$IFS
+# Set IFS to the delimiter
+IFS=$delimiter
+
+[[ -z "$1" ]] && { echo "Kotlin filename as argument must be specified"; exit 1 ; }
+
+# Generate kotlin map of sets with Bible books abbreviations
+echo " val books_abbrev: Map<String, Set<String>> = mapOf(" > $1
+
+for key in "${!books_abbrev[@]}" ; do
+
+  echo -n "  \"$key\" to setOf(" >> $1
+
+  read -ra abbrev_array <<< "${books_abbrev[$key]}"
+  mapset=""
+  for abbrev in "${abbrev_array[@]}" ; do
+    mapset="${mapset}\"$abbrev\","
+  done
+  mapset="${mapset%?}"
+
+  echo "${mapset})," >> $1
+
+done
+
+echo ")" >> $1
+
+echo -e "\n\n"
+
+# Generate reverse mapping from abbreviations to a book
+echo "val books_abbrev_rev: Map<String, String> = mapOf(" >> $1
+
+for key in "${!books_abbrev[@]}" ; do
+
+  read -ra abbrev_array <<< "${books_abbrev[$key]}"
+  for abbrev in "${abbrev_array[@]}" ; do
+    echo "  \"$abbrev\" to \"$key\"," >> $1
+    #mapset="${mapset}\"$abbrev\","
+  done
+
+done
+
+echo ")" >> $1
+
+# Restore IFS to its default value
+IFS=$OIFS

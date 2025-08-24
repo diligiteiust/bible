@@ -75,6 +75,19 @@ books_la["2J"]="II Ioannis"
 books_la["3J"]="III Ioannis"
 books_la["Jd"]="Iudae"
 books_la["Ap"]="Apocalypsis"
-books_la["PsSyr"]=""
-books_la["Mns"]=""
-books_la["3Ezd"]=""
+
+# Generate kotlin map for the Latin Bible books titles
+
+[[ -z "$1" ]] && { echo "Kotlin filename as argument must be specified"; exit 1 ; }
+
+# Generate kotlin map of sets with Bible books titles
+echo "val books_la: Map<String, String> = mapOf(" > $1
+
+for key in "${!books_la[@]}" ; do
+
+  echo "  \"$key\" to \"${books_la[$key]}\"," >> $1
+
+done
+
+echo ")" >> $1
+

@@ -126,7 +126,7 @@ for book in "${allBooks[@]}" ; do
   for chap in "${chapters[@]}" ; do
     echo "Book: $book, Chapter: $chap"
     echo "  - $chap" >> $FOLDER/$BOOK_FILE/$BOOK_FILE.yaml
-    yq -o=y " .$chap | {\"lines\": .} " $FOLDER/$BOOK_FILE.yaml > $FOLDER/$BOOK_FILE/tmp$chap.yaml
+    yq -o=y " .$chap | {\"verses\": .} " $FOLDER/$BOOK_FILE.yaml > $FOLDER/$BOOK_FILE/tmp$chap.yaml
     yq -o=y -n " .bible = \"$BIBLE\" | .lang = \"$LANG_CODE\" | .language = \"$LANGUAGE_NAME\" | .book = \"$BOOK_LA\" | .chapter = \"$chap\" "  > $FOLDER/$BOOK_FILE/head$chap.yaml
     cat $FOLDER/$BOOK_FILE/head$chap.yaml $FOLDER/$BOOK_FILE/tmp$chap.yaml > $FOLDER/$BOOK_FILE/$chap.yaml
     rm $FOLDER/$BOOK_FILE/tmp$chap.yaml $FOLDER/$BOOK_FILE/head$chap.yaml

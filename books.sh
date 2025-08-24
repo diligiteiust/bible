@@ -4,7 +4,7 @@ books=("Rdz" "Wj" "Kpł" "Lb" "Pwt" "Joz" "Sdz" "Rt" "1Sm" "2Sm" "1Krl" "2Krl" "
        "Ne" "Tb" "Jdt" "Es" "1Mch" "2Mch" "Hi" "Ps" "Prz" "Koh" "Pnp" "Mdr" "Syr" "Iz" "Jr" "Lm" "Ba" "Ez" "Dn"
        "Oz" "Jo" "Am" "Ab" "Jon" "Mi" "Na" "Ha" "So" "Ag" "Za" "Ml" "Mt" "Mk" "Łk"
        "J" "Dz" "Rz" "1Kor" "2Kor" "Ga" "Ef" "Flp" "Kol" "1Tes" "2Tes" "1Tm" "2Tm" "Tt" "Fil" "Hbr"
-       "Jk" "1P" "2P" "1J" "2J" "3J" "Jd" "Ap" "PsSyr" "Mns" "3Ezd" )
+       "Jk" "1P" "2P" "1J" "2J" "3J" "Jd" "Ap" )
 
 if [[ -n "$1" ]]; then
   echo "Generating template for language: $1"

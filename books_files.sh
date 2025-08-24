@@ -75,3 +75,19 @@ books_files["2J"]="2ioannis"
 books_files["3J"]="3ioannis"
 books_files["Jd"]="iudae"
 books_files["Ap"]="apocalypsis"
+
+# Generate kotlin map for the Bible files
+
+[[ -z "$1" ]] && { echo "Kotlin filename as argument must be specified"; exit 1 ; }
+
+# Generate kotlin map of sets with Bible books files
+echo "val books_files: Map<String, String> = mapOf(" > $1
+
+for key in "${!books_files[@]}" ; do
+
+  echo "  \"$key\" to \"${books_files[$key]}\"," >> $1
+
+done
+
+echo ")" >> $1
+

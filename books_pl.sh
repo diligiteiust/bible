@@ -47,7 +47,7 @@ books_pl["Ha"]="Księga Habakuka"
 books_pl["So"]="Księga Sofoniasza"
 books_pl["Ag"]="Księga Aggeusza"
 books_pl["Za"]="Księga Zachariasza"
-books_pl["Ml"]="Księga Micheasza"
+books_pl["Ml"]="Księga Malachiasza"
 books_pl["Mt"]="Ewangelia wg św. Mateusza"
 books_pl["Mk"]="Ewangelia wg św. Marka"
 books_pl["Łk"]="Ewangelia wg św. Łukasza"
@@ -75,6 +75,19 @@ books_pl["2J"]="2 List św. Jana Apostoła"
 books_pl["3J"]="3 List św. Jana Apostoła"
 books_pl["Jd"]="List św. Judy Apostoła"
 books_pl["Ap"]="Apokalipsa św. Jana Apostoła"
-books_pl["PsSyr"]=""
-books_pl["Mns"]=""
-books_pl["3Ezd"]=""
+
+# Generate kotlin map for the Polish Bible books titles
+
+[[ -z "$1" ]] && { echo "Kotlin filename as argument must be specified"; exit 1 ; }
+
+# Generate kotlin map of sets with Bible books titles
+echo "val books_pl: Map<String, String> = mapOf(" > $1
+
+for key in "${!books_pl[@]}" ; do
+
+  echo "  \"$key\" to \"${books_pl[$key]}\"," >> $1
+
+done
+
+echo ")" >> $1
+
