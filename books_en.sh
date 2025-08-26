@@ -76,6 +76,7 @@ books_en["3J"]="3 John"
 books_en["Jd"]="Jude"
 books_en["Ap"]="Apocalypse"
 
+gen_kotlin_books_en() {
 # Generate kotlin map for the English Bible books titles
 
 [[ -z "$1" ]] && { echo "Kotlin filename as argument must be specified"; exit 1 ; }
@@ -91,3 +92,4 @@ done
 
 echo ")" >> $1
 
+}

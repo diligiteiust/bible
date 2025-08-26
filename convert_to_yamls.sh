@@ -60,6 +60,7 @@
 
 
 # Init bash variables
+#set -x
 SCRIPT_PATH=`dirname $0`
 source $SCRIPT_PATH/books_en.sh
 source $SCRIPT_PATH/books_es.sh

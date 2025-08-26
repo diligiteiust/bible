@@ -76,6 +76,8 @@ books_pl["3J"]="3 List św. Jana Apostoła"
 books_pl["Jd"]="List św. Judy Apostoła"
 books_pl["Ap"]="Apokalipsa św. Jana Apostoła"
 
+gen_kotlin_books_pl() {
+
 # Generate kotlin map for the Polish Bible books titles
 
 [[ -z "$1" ]] && { echo "Kotlin filename as argument must be specified"; exit 1 ; }
@@ -91,3 +93,4 @@ done
 
 echo ")" >> $1
 
+}

@@ -76,6 +76,8 @@ books_la["3J"]="III Ioannis"
 books_la["Jd"]="Iudae"
 books_la["Ap"]="Apocalypsis"
 
+gen_kotlin_books_la() {
+
 # Generate kotlin map for the Latin Bible books titles
 
 [[ -z "$1" ]] && { echo "Kotlin filename as argument must be specified"; exit 1 ; }
@@ -91,3 +93,4 @@ done
 
 echo ")" >> $1
 
+}

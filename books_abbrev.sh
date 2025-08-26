@@ -76,6 +76,8 @@ books_abbrev["3J"]="3J,3 John,3 Jn,3 Jo,3Io,3 J"
 books_abbrev["Jd"]="Jd,Jude,Ju,Jds,Jud,Iud"
 books_abbrev["Ap"]="Ap,Rev,Re,Rv,Apoc,Apc"
 
+gen_kotlin_books_abbrev() {
+
 # Geberate kotlin maps of sets
 delimiter=","
 # Save the current IFS
@@ -124,3 +126,5 @@ echo ")" >> $1
 
 # Restore IFS to its default value
 IFS=$OIFS
+
+}

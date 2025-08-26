@@ -76,6 +76,8 @@ books_files["3J"]="3ioannis"
 books_files["Jd"]="iudae"
 books_files["Ap"]="apocalypsis"
 
+gen_kotlin_books_files() {
+
 # Generate kotlin map for the Bible files
 
 [[ -z "$1" ]] && { echo "Kotlin filename as argument must be specified"; exit 1 ; }
@@ -91,3 +93,4 @@ done
 
 echo ")" >> $1
 
+}
