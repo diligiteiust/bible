@@ -94,7 +94,10 @@ echo "Language code: $LANG_CODE"
 echo "Language name: $LANGUAGE_NAME"
 
 for book in "${allBooks[@]}" ; do
-  echo "Book: $book"
+  src_book=$book
+  echo "Book src: $book"
+  book="${books_abbrev_rev[$book]}"
+  echo "Book found: $book"
 
   BOOK_FILE="${books_files[$book]}"
   if [ -z "$BOOK_FILE" ] ; then
@@ -118,7 +121,7 @@ for book in "${allBooks[@]}" ; do
   echo "  - $BOOK_FILE" >> $FOLDER/$BIBLE.yaml
 
   # Temp file with book content, before splitting into chapters
-  yq -o=y ".$book" $1 > $FOLDER/$BOOK_FILE.yaml
+  yq -o=y ".$src_book" $1 > $FOLDER/$BOOK_FILE.yaml
 
   chaptersComma=`yq -o=c -I=0  'keys' $FOLDER/$BOOK_FILE.yaml`
   IFS=',' read -r -a chapters <<< "$chaptersComma"
